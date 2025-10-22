@@ -110,8 +110,12 @@ const Dashboard = () => {
       <div className="dashboard-header">
         <div className="header-content">
           <div className="title-section">
-            <div className="icon-wrapper">
-              <i className="lucide-traffic-cone"></i>
+            <div className="logo-wrapper">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_urban-flow-4/artifacts/7gwpmtvl_ChatGPT%20Image%20Oct%2022%2C%202025%2C%2010_29_04%20AM.png" 
+                alt="Smart Traffic Management Logo"
+                className="dashboard-logo"
+              />
             </div>
             <div>
               <h1 data-testid="dashboard-title">Smart Traffic Management</h1>
