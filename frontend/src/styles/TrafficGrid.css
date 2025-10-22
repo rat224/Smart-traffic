@@ -1,0 +1,149 @@
+.traffic-grid-container {
+  width: 100%;
+  padding: 1rem;
+}
+
+.grid-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.intersection-cell {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 2px solid #374151;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.3s;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.intersection-cell:hover {
+  transform: scale(1.05);
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+  z-index: 10;
+}
+
+.intersection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.intersection-coords {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.signal-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.intersection-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+}
+
+.info-item i::before {
+  font-family: 'Lucide';
+  font-size: 1rem;
+  color: #64748b;
+}
+
+.info-item:nth-child(1) i::before { content: "\ea4e"; }
+.info-item:nth-child(2) i::before { content: "\ead5"; }
+
+.congestion-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.congestion-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 3px;
+}
+
+.empty-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.grid-legend {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.traffic-grid-container.full-view .intersection-cell {
+  min-height: 140px;
+}
+
+@media (max-width: 768px) {
+  .grid-row {
+    gap: 0.5rem;
+  }
+  
+  .intersection-cell {
+    padding: 0.75rem;
+    min-height: 100px;
+  }
+  
+  .info-item {
+    font-size: 0.75rem;
+  }
+}
